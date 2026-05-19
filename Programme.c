@@ -3,7 +3,6 @@
 #include <time.h>
 #include <string.h>
 #include "Fonctions.h"
-#include "structure.h"
 
 #define TAILLE 7
 
