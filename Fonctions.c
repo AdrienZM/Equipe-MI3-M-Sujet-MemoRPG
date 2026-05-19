@@ -202,7 +202,10 @@ void afficher(Case plateau[TAILLE][TAILLE], Joueur *joueurs, int nb_joueurs) {
 	printf("----------Plateau Admin----------\n");
 	for (int i = 0 ; i < TAILLE ; i++) {
 		for (int j = 0 ; j < TAILLE ; j++) {
-			printf("%5d", plateau[i][j].correspond);
+			if(plateau[i][j].correspond == -1)
+				printf("    ");
+			else
+				printf("[%4s]", correspondance_affichage(plateau[i][j].correspond));
 		}
 		printf("\n");
 	}
