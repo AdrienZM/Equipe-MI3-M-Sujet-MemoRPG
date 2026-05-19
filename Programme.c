@@ -6,12 +6,12 @@
 
 int main() {
 	srand(time(NULL));
-	
+
 	Case plateau[TAILLE][TAILLE];
 	//Demande du nombre de joueurs
 	int nb_joueur;
 	char rec = 'N';
-	do{
+	do {
 		do {
 			printf("Saisir le nombre de joueur : \n");
 			scanf("%d", &nb_joueur);
@@ -46,8 +46,8 @@ int main() {
 				joueurs[i].type = 4;
 			}
 		}
-		
-		do{
+
+		do {
 			//Initialisation du plateau puis Jeu
 			init(plateau, nb_joueur);
 			int i = 0, gagnant = 0;
@@ -60,7 +60,7 @@ int main() {
 				gagnant = est_gagnant(joueurs[i]);
 				i++;
 			}
-		
+
 			time_t fin = time(NULL);
 			double duree = difftime(fin, debut);
 
@@ -87,7 +87,7 @@ int main() {
 				printf("\n");
 			}
 
-			//on affiche l'heure
+			//On affiche le temps de la partie
 			int heure = 0, min = 0, sec = duree;
 			while (sec > 59) {
 				if (sec > 59) {
@@ -109,13 +109,14 @@ int main() {
 				printf("La partie a durée %d h %d s\n", heure, sec);
 			else
 				printf("La partie a durée %d h %d min %d s\n", heure, min, sec);
-			
-			do{
+
+            //On demande si on veux recommencer la partie avec les mêmes joueurs, si oui on reprend depuis init, sinon on reprend depuis nb_joueurs
+			do {
 				printf("Voulez-vous recommencer avec les mêmes joueurs ? Y/N ; ! = sortie forcée\n");
 				scanf(" %c", &rec);
 				if(rec == '!')
 					exit(0);
-				else if(rec != 'Y' && rec != 'N'){
+				else if(rec != 'Y' && rec != 'N') {
 					printf("Mauvaise saisie.\n");
 					rec = 'A';
 				}
