@@ -8,7 +8,7 @@ CC = gcc
 CFLAGS = -Wall -Wextra -g
 
 # Liste des fichiers sources
-SRCS = Programme(1).c Fonctions.c
+SRCS = Programme.c Fonctions.c
 
 # Liste des fichiers objets (générée automatiquement à partir des SRCS)
 OBJS = $(SRCS:.c=.o)
