@@ -11,7 +11,7 @@ void viderBuffer() {
 void init(Case plateau[TAILLE][TAILLE], int nb_joueurs) {
 	/*fonction qui initialise le plateau de jeu de 7 x 7 (pas le droit d'être sur la 1ere ligne, 1ere colonne et dernière ligne et dernière colonne) en placant aléatoirement les monstres : basilics (5) ; zombies (6) ; trolls (7) ; harpies (8), les totems (9), les coffres au trésors (10), le portail de téléportation (11) et les 4 armes antiques (12, 13, 14, 15)*/
 
-	//Initialisation des monstres et objets
+	//Vérification des pointeurs
 	if (plateau == NULL) {
 		printf("Tableau de départ = NULL (init).\n");
 		return;
