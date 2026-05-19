@@ -34,6 +34,7 @@ Pour lancer le jeu :
 ./JeuAventure
 ```
 **Autres commandes**
+
 Nettoyer les fichiers objets : 
 ```bash
 make clean
