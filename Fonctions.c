@@ -107,7 +107,7 @@ char* correspondance_affichage(int numero) {
 		case 2 :
 			return "🧝" ;
 		case 3 :
-			return "🫅" ;
+			return "🤴" ;
 		case 4 :
 			return "🧞" ;
 		case 5 :
@@ -115,11 +115,11 @@ char* correspondance_affichage(int numero) {
 		case 6 :
 			return "🧟" ;
 		case 7 :
-			return "🧌 " ;
+			return "👹" ;
 		case 8 :
 			return "🐦" ;
 		case 9 :
-			return "🪄" ;
+			return "🔁" ;
 		case 10 :
 			return "💰" ;
 		case 11 :
@@ -234,7 +234,7 @@ void afficher(Case plateau[TAILLE][TAILLE], Joueur *joueurs, int nb_joueurs) {
 					printf(" 🧝 ");
 					break; 
 				case 3:
-					printf(" 🫅  ");
+					printf(" 🤴 ");
 					break; 
 				case 4:
 					printf(" 🧞 ");
@@ -253,9 +253,9 @@ void afficher(Case plateau[TAILLE][TAILLE], Joueur *joueurs, int nb_joueurs) {
 		}
 		printf("\n");
 	}
-	printf("-----AVENTURIER-----:\n \x1b[91mMagicien🧙\x1b[0m    \x1b[32m🧝Elfe\x1b[0m \n \x1b[33mPrince🫅\x1b[0m      \x1b[36m🧞Génie\x1b[0m \n");
+	printf("-----AVENTURIER-----:\n \x1b[91mMagicien🧙\x1b[0m    \x1b[32m🧝Elfe\x1b[0m \n \x1b[33mPrince🤴\x1b[0m      \x1b[36m🧞Génie\x1b[0m \n");
 	printf("-----TRESORS-----:   \n \x1b[91mBaton🪄\x1b[0m    \x1b[32m🏹Arc\x1b[0m \n \x1b[33mEpée⚔\x1b[0m      \x1b[36m🪔Lampe\x1b[0m \n \x1b[93mCoffre💰\x1b[0m\n");
-	printf("-----AUTRES CASES-----:\n Inconnu[   ]\n \x1b[31mBasilick🦎    🧟Zombie\n Troll🧌       🐦Harpi\x1b[0m\n \x1b[35mPortail🌀    🪄Totem\x1b[0m\n");//affichage de la légende
+	printf("-----AUTRES CASES-----:\n Inconnu[   ]\n \x1b[31mBasilick🦎    🧟Zombie\n Troll👹       🐦Harpie\x1b[0m\n \x1b[35mPortail🌀     🔁Totem\x1b[0m\n");//affichage de la légende
 }
 
 int est_gagnant(Joueur j) {
