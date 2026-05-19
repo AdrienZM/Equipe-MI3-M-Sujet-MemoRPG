@@ -3,8 +3,6 @@
 #include <string.h>
 #include "Fonctions.h"
 
-#define TAILLE 7
-
 void viderBuffer() {
     int c;
     while ((c = getchar()) != '\n' && c != EOF);
