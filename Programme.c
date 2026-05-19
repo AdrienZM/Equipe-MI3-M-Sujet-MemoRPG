@@ -15,6 +15,7 @@ int main() {
 		do {
 			printf("Saisir le nombre de joueur : \n");
 			scanf("%d", &nb_joueur);
+			viderBuffer();
 			if (nb_joueur < 1 || nb_joueur > 4)
 				printf("Nombre de joueur impossible. Réessayer.\n");
 		} while (nb_joueur < 1 || nb_joueur > 4);
