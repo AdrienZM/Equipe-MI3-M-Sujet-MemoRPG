@@ -4,6 +4,9 @@
 #include "structure.h"
 #define TAILLE 7
 
+void viderBuffer();
+char* correspondance_affichage(int numero);
+char* correspondance_Nom(int numero);
 void init(Case plateau[TAILLE][TAILLE], int nb_joueurs);
 void afficher(Case plateau[TAILLE][TAILLE], Joueur *joueurs, int nb_joueurs);
 int est_gagnant(Joueur j);
@@ -12,6 +15,5 @@ int peut_jouer(Joueur *j, Case plateau[TAILLE][TAILLE]);
 void tour(Joueur *j, Case plateau[TAILLE][TAILLE], Joueur *joueurs, int nb_joueurs);
 void reinitialiser(Case plateau[TAILLE][TAILLE], Joueur *j);
 void sauvegarder(Joueur* joueur_partie, int nb_joueur, char* nom_gagnant);
-char* correspondance(int numero);
 
 #endif
