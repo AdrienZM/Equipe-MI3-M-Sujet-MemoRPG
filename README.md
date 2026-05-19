@@ -24,26 +24,25 @@ Son Arme Antique personnelle.
 Utilisez le **Makefile** fourni pour compiler le projet simplement :
 ```bash
 make
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+```
+ou
+```bash
+make all
+```
+Pour lancer le jeu : 
+```bash
+./JeuAventure
+```
+**Autres commandes**
+Nettoyer les fichiers objets : 
+```bash
+make clean
+```
+Nettoyage total (Objets, Executable, Historique) : 
+```bash
+make fclean
+```
+Tout recompiler : 
+```bash
+make re
+```
