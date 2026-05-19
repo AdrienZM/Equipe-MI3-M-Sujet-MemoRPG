@@ -104,9 +104,6 @@ char* correspondance_affichage(int numero) {
 	}
 
 	switch (numero) {
-	
-		case -1 : 
-			return "VIDE";
 		case 1 :
 			return "🧙" ;
 		case 2 :
@@ -151,9 +148,6 @@ char* correspondance_Nom(int numero) {
 	}
 
 	switch (numero) {
-	
-		case -1 : 
-			return "VIDE";
 		case 1 :
 			return "Mage" ;
 		case 2 :
@@ -301,16 +295,16 @@ int peut_jouer(Joueur *j, Case plateau[TAILLE][TAILLE]) {
 
 	int x = j->pos.x;
 	int y = j->pos.y;
-	if (x > 1 && plateau[x - 1][y].revele == 0 && plateau[x - 1][y].correspond > - 1) //on vérifie que le joueur peut aller vers le haut : il n'est pas déjà sur la première ligne, la case du haut n'est pas déjà révélée et la case du haut n'est pas une bordure
+	if (x > 1 && plateau[x - 1][y].revele == 0 && plateau[x - 1][y].correspond != - 1) //on vérifie que le joueur peut aller vers le haut : il n'est pas déjà sur la première ligne, la case du haut n'est pas déjà révélée et la case du haut n'est pas une bordure
 		return 1;
 
-	if (x < 5 && plateau[x + 1][y].revele == 0 && plateau[x + 1][y].correspond > - 1) //vers le bas
+	if (x < 5 && plateau[x + 1][y].revele == 0 && plateau[x + 1][y].correspond != - 1) //vers le bas
 		return 1;
 
-	if (y > 1 && plateau[x][y - 1].revele == 0 && plateau[x][y - 1].correspond > - 1) //vers la gauche
+	if (y > 1 && plateau[x][y - 1].revele == 0 && plateau[x][y - 1].correspond != - 1) //vers la gauche
 		return 1;
 
-	if (y < 5 && plateau[x][y + 1].revele == 0 && plateau[x][y + 1].correspond > - 1) //vers la droite
+	if (y < 5 && plateau[x][y + 1].revele == 0 && plateau[x][y + 1].correspond != - 1) //vers la droite
 		return 1;
 	return 0;
 }
@@ -526,7 +520,6 @@ void sauvegarder(Joueur* joueurs_partie, int nb_joueurs, char* nom_gagnant) {
 	//on stocke toutes les données des parties précédentes dans un tableau temporaire (historique)
 	if (f != NULL) {
 		while (fscanf(f, "%s %d %d", historique[total_historique].nom, &historique[total_historique].parties, &historique[total_historique].victoires) != EOF) {
-			viderBuffer();
 			total_historique++;
 		}
 		fclose(f);
