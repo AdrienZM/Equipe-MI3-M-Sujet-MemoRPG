@@ -1,3 +1,8 @@
+		printf("-----AVENTURIER-----:\n\x1b[91mMagicien🧙\x1b[0m    \x1b[32m🧝Elfe\x1b[0m \n  \x1b[33mPrince🫅\x1b[0m    \x1b[36m🧞Génie\x1b[0m \n");
+		printf("-----TRESORS-----:   \n   \x1b[91mBaton🪄\x1b[0m    \x1b[32m🏹Arc\x1b[0m \n    \x1b[33mEpée⚔\x1b[0m    \x1b[36m🪔Lampe\x1b[0m \n  \x1b[93mCoffre💰\x1b[0m\n");
+		printf("-----AUTRES CASES-----:\n Inconnu[   ]\n\x1b[31mBasilick🦎    🧟Zombie\n   Troll🧌     🐦Harpi\x1b[0m\n \x1b[35mPortail🌀    🪄Totem\x1b[0m\n");//affichage de la légende
+
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
