@@ -206,7 +206,7 @@ void afficher(Case plateau[TAILLE][TAILLE], Joueur *joueurs, int nb_joueurs) {
 		printf("Nombre de joueurs impossible (afficher).\n");
 		return;
 	}
-
+	
 	printf("----------Plateau Admin----------\n");
 	for (int i = 0 ; i < TAILLE ; i++) {
 		for (int j = 0 ; j < TAILLE ; j++) {
@@ -250,7 +250,7 @@ void afficher(Case plateau[TAILLE][TAILLE], Joueur *joueurs, int nb_joueurs) {
 				}
 			
 			}
-
+				
 			//sinon, on affiche le contenu de la case
 			else if (plateau[i][j].revele == 1)
 				printf("\033[0;36m[%s ]\033[0m", correspondance_affichage(plateau[i][j].correspond));
@@ -260,7 +260,6 @@ void afficher(Case plateau[TAILLE][TAILLE], Joueur *joueurs, int nb_joueurs) {
 				printf("\033[0;37m[  ]\033[0m");
 		}
 		printf("\n");
-		
 	}
 }
 
@@ -302,16 +301,16 @@ int peut_jouer(Joueur *j, Case plateau[TAILLE][TAILLE]) {
 
 	int x = j->pos.x;
 	int y = j->pos.y;
-	if (x > 1 && plateau[x - 1][y].revele == 0 && plateau[x - 1][y].correspond > 4)
+	if (x > 1 && plateau[x - 1][y].revele == 0 && plateau[x - 1][y].correspond == - 1) //on vérifie que le joueur peut aller vers le haut : il n'est pas déjà sur la première ligne, la case du haut n'est pas déjà révélée et la case du haut n'est pas une bordure
 		return 1;
 
-	if (x < 5 && plateau[x + 1][y].revele == 0 && plateau[x + 1][y].correspond > 4)
+	if (x < 5 && plateau[x + 1][y].revele == 0 && plateau[x + 1][y].correspond == - 1) //vers le bas
 		return 1;
 
-	if (y > 1 && plateau[x][y - 1].revele == 0 && plateau[x][y - 1].correspond > 4)
+	if (y > 1 && plateau[x][y - 1].revele == 0 && plateau[x][y - 1].correspond == - 1) //vers la gauche
 		return 1;
 
-	if (y < 5 && plateau[x][y + 1].revele == 0 && plateau[x][y + 1].correspond > 4)
+	if (y < 5 && plateau[x][y + 1].revele == 0 && plateau[x][y + 1].correspond == - 1) //vers la droite
 		return 1;
 	return 0;
 }
@@ -353,7 +352,6 @@ void tour(Joueur *j, Case plateau[TAILLE][TAILLE], Joueur *joueurs, int nb_joueu
 			if (scanf("%d", &j->arme) != 1 || j->arme < 1 || j->arme > 4) {
 				viderBuffer();
 				printf("Mauvaise saisie arme. Réessayer.\n");
-				while (getchar() != '\n');
 				j->arme = 0;
 			}
 		} while (j->arme < 1 || j->arme > 4);
@@ -375,7 +373,7 @@ void tour(Joueur *j, Case plateau[TAILLE][TAILLE], Joueur *joueurs, int nb_joueu
 					viderBuffer();
 					printf("Mauvaise saisie case. Réessayer.\n");
 				}
-				while (getchar() != '\n');
+				viderBuffer();
 
 				if (case_choisie == 'h' && plateau[j->pos.x - 1][j->pos.y].correspond > 4)
 					x--;
@@ -407,7 +405,6 @@ void tour(Joueur *j, Case plateau[TAILLE][TAILLE], Joueur *joueurs, int nb_joueu
 		j->pos.y = y;
 		//Révélation de la case
 		plateau[j->pos.x][j->pos.y].revele = 1;
-		int posJx, posJy;
 		afficher(plateau, joueurs, nb_joueurs );
 		printf("Le Joueurs est actuellement sur : %s", correspondance_Nom(plateau[j->pos.x][j->pos.y].correspond));
 		printf("\n");
