@@ -557,7 +557,7 @@ void sauvegarder(Joueur* joueurs_partie, int nb_joueurs, char* nom_gagnant) {
 
 	//réécriture du fichier
 	for (int i = 0; i < total_historique; i++) {
-		fprintf(f, "%s %d %d\n", historique[i].nom, historique[i].parties, historique[i].victoires);
+		fprintf(f, "Nom : %s Nombre de parties : %d Nombre de victoires : %d\n", historique[i].nom, historique[i].parties, historique[i].victoires);
 	}
 	fclose(f);
 	printf("\nHistorique mis à jour dans 'Game_History.txt'.\n");
