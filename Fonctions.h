@@ -5,9 +5,9 @@
 #define TAILLE 7
 
 void viderBuffer();
-void init(Case plateau[TAILLE][TAILLE], int nb_joueurs);
 char* correspondance_affichage(int numero);
 char* correspondance_Nom(int numero);
+void init(Case plateau[TAILLE][TAILLE], int nb_joueurs);
 void afficher(Case plateau[TAILLE][TAILLE], Joueur *joueurs, int nb_joueurs);
 int est_gagnant(Joueur j);
 void init_joueur(Joueur* j);
