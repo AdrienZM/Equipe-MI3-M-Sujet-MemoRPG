@@ -4,8 +4,6 @@
 #include <string.h>
 #include "Fonctions.h"
 
-#define TAILLE 7
-
 int main() {
 	srand(time(NULL));
 	time_t debut = time(NULL);
