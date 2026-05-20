@@ -8,11 +8,11 @@ int main() {
 	srand(time(NULL));
 
 	Case plateau[TAILLE][TAILLE];
-	//Demande du nombre de joueurs
-	int nb_joueur;
+	int nb_joueur, i, gagnant;
 	char rec = 'N';
 	do {
 		do {
+		    //Demande du nombre de joueurs
 			printf("Saisir le nombre de joueur : \n");
 			scanf("%d", &nb_joueur);
 			viderBuffer();
@@ -50,22 +50,24 @@ int main() {
 		do {
 			//Initialisation du plateau puis Jeu
 			init(plateau, nb_joueur);
-			int i = 0, gagnant = 0;
+			i = 0;
+			gagnant = 0;
 			time_t debut = time(NULL);
 			while (gagnant == 0) {
 				if (i >= nb_joueur)
 					i = 0;
 				reinitialiser(plateau, &joueurs[i]);
 				tour(&joueurs[i], plateau, joueurs, nb_joueur);
-				gagnant = est_gagnant(joueurs[i]);
-				i++;
+				if (est_gagnant(joueurs[i]) == 1)
+                    gagnant = 1;
+                else
+                    i++;
 			}
 
 			time_t fin = time(NULL);
 			double duree = difftime(fin, debut);
 
 			//Sauvegarder les résultats dans un fichier texte
-			i--;
 			char* nom_gagnant = joueurs[i].nom;
 			sauvegarder(joueurs, nb_joueur, nom_gagnant);
 
