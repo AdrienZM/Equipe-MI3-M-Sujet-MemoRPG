@@ -180,7 +180,7 @@ char* correspondance_Nom(int numero) {
 	default : {
 		printf("Erreur, non affichable");
 		return "???";
-    	}
+	    }
 	}
 }
 
@@ -265,7 +265,7 @@ void afficher(Case plateau[TAILLE][TAILLE], Joueur *joueurs, int nb_joueurs) {
 		}
 		printf("\n");
 	}
-	
+
 	//Affichage de la légende
 	printf("-----AVENTURIER-----:\n \x1b[91mMage 🧙\x1b[0m        \x1b[32mElfe 🧝\x1b[0m \n \x1b[33mPrince 🤴\x1b[0m      \x1b[36mGénie 🧞\x1b[0m \n");
 	printf("-----TRESORS-----:   \n \x1b[91mBaton 🪄\x1b[0m    \x1b[32mArc 🏹\x1b[0m \n \x1b[33mEpée ⚔\x1b[0m      \x1b[36mLampe 🪔\x1b[0m \n \x1b[93mCoffre 💰\x1b[0m\n");
@@ -358,7 +358,7 @@ void tour(Joueur *j, Case plateau[TAILLE][TAILLE], Joueur *joueurs, int nb_joueu
 	}
 
 	char case_choisie;
-	int ligne, colonne, recommencer, teleportation = 0, x, y;
+	int ligne = 0, colonne = 0, recommencer, teleportation = 0, x = j->pos.x, y = j->pos.y, case_cachee = 0;
 	Coordonnees depart = j->pos;
 	afficher(plateau, joueurs, nb_joueurs);
 	printf("\nC'est au tour de %s !\n", j->nom);
@@ -381,39 +381,40 @@ void tour(Joueur *j, Case plateau[TAILLE][TAILLE], Joueur *joueurs, int nb_joueu
 			}
 		} while (j->arme < 1 || j->arme > 4);
 
-
-		//Demande, s'il n'y a pas eu de téléportation, la prochaine case où aller ; S'il y a eu une téléportation, la case où le joueur s'est téléporté est la case qui va être révélée
 		x = j->pos.x;
 		y = j->pos.y;
+		//Demande, s'il n'y a pas eu de téléportation, la prochaine case où aller ; S'il y a eu une téléportation, la case où le joueur s'est téléporté est la case qui va être révélée
 		if (teleportation == 0) {
 			do {
+				x = j->pos.x;
+				y = j->pos.y;
 				printf("Choisir la case où aller : 'h' --> haut ; 'g' --> gauche ; 'b' --> bas ; 'd' --> droite ; '!' --> sortie forcée : ");
 				if (scanf(" %c", &case_choisie) != 1) {
 					printf("Mauvaise saisie case. Réessayer.\n");
 				}
 				viderBuffer();
 
-				if (case_choisie == 'h' && plateau[j->pos.x - 1][j->pos.y].correspond > -1)
+				if (case_choisie == 'h')
 					x--;
-				else if (case_choisie == 'b' && plateau[j->pos.x + 1][j->pos.y].correspond > -1)
+				else if (case_choisie == 'b')
 					x++;
-				else if (case_choisie == 'g' && plateau[j->pos.x][j->pos.y - 1].correspond > -1)
+				else if (case_choisie == 'g')
 					y--;
-				else if (case_choisie == 'd' && plateau[j->pos.x][j->pos.y + 1].correspond > -1)
+				else if (case_choisie == 'd')
 					y++;
 				else if (case_choisie == '!')
 					exit(0);
-				else if (plateau[j->pos.x][j->pos.y + 1].revele != 1)
+				else
 					printf("Mauvaise saisie de direction. Réessayer.\n");
 
-                //Vérifie que la position future du joueur n'est pas en dehors des bordures
+				//Vérifie que la position future du joueur n'est pas en dehors des bordures
 				if (x < 1 || x > 5 || y < 1 || y > 5) {
 					printf("Déplacement impossible : sortie du plateau.\n");
 					case_choisie = 'e';
 				}
-				
+
 				//Vérifie que la case choisie n'est pas déjà révélée
-				if (plateau[x][y].revele == 1) {
+				else if (plateau[x][y].revele == 1 && (x != j->pos.x || y != j->pos.y)) {
 					printf("Case déjà révélée. Réessayer.\n");
 					case_choisie = 'e';
 				}
@@ -423,7 +424,7 @@ void tour(Joueur *j, Case plateau[TAILLE][TAILLE], Joueur *joueurs, int nb_joueu
 		teleportation = 0;
 		j->pos.x = x;
 		j->pos.y = y;
-		
+
 		printf("\n");
 		//Révélation de la case
 		plateau[j->pos.x][j->pos.y].revele = 1;
@@ -431,15 +432,15 @@ void tour(Joueur *j, Case plateau[TAILLE][TAILLE], Joueur *joueurs, int nb_joueu
 		printf("%s est actuellement sur : %s\n", j->nom, correspondance_Nom(plateau[j->pos.x][j->pos.y].correspond));
 		printf("\n");
 
-		if (plateau[j->pos.x][j->pos.y].correspond <= 8 && plateau[j->pos.x][j->pos.y].correspond >= 5) { 
-		    //Monstres
-			if (j->arme == plateau[j->pos.x][j->pos.y].correspond - 4) { 
-			    //Bonne arme
+		if (plateau[j->pos.x][j->pos.y].correspond <= 8 && plateau[j->pos.x][j->pos.y].correspond >= 5) {
+			//Monstres
+			if (j->arme == plateau[j->pos.x][j->pos.y].correspond - 4) {
+				//Bonne arme
 				printf("Bravo ! %s a battu %s ! %s pouvez continuer votre chemin.\n", j->nom, correspondance_Nom(plateau[j->pos.x][j->pos.y].correspond), j->nom);
 				recommencer = 1;
 			}
-			else  
-			    //Mauvaise arme
+			else
+				//Mauvaise arme
 				printf("%s est mort ! %s réapparait à sa position initiale.\n", j->nom, j->nom);
 
 		}
@@ -447,14 +448,18 @@ void tour(Joueur *j, Case plateau[TAILLE][TAILLE], Joueur *joueurs, int nb_joueu
 			printf("%s a découvert un Totem de Transmutation !\n", j->nom);
 			do {
 				printf("Quelle case cachée voulez-vous échanger ? (ligne (1 à 5) colonne (1 à 5)\n");
-				scanf("%d %d", &ligne, &colonne);
-				viderBuffer();
-				
-				if (ligne < 1 || ligne > 5 || (colonne < 1) || colonne > 5)
+				if (scanf("%d %d", &ligne, &colonne) != 2) {
+					printf("Saisie incorrecte (les coordonnées doivent être deux chiffres).\n");
+					ligne = 0;
+					colonne = 0;
+				}
+				else if (ligne < 1 || ligne > 5 || (colonne < 1) || colonne > 5)
 					printf("Mauvaise saisie : sortie du plateau.\n");
+
 				else if (plateau[ligne][colonne].revele == 1)
 					printf("Case déjà révélée. Mauvaise saisie.\n");
-					
+				viderBuffer();
+
 			} while (ligne < 1 || ligne > 5 || (colonne < 1) || colonne > 5 || plateau[ligne][colonne].revele == 1);
 			//échange des deux cases
 			Case t = plateau[j->pos.x][j->pos.y];
@@ -474,14 +479,18 @@ void tour(Joueur *j, Case plateau[TAILLE][TAILLE], Joueur *joueurs, int nb_joueu
 			printf("Bravo ! %s a découvert un Portail de Téléportation !\n", j->nom);
 			do {
 				printf("Sur quelle case cachée voulez-vous vous téléporter ? (ligne (1 à 5) colonne (1 à 5)\n");
-				scanf("%d %d", &ligne, &colonne);
-				viderBuffer();
-				
-				if (ligne < 1 || ligne > 5 || (colonne < 1) || colonne > 5)
+				if (scanf("%d %d", &ligne, &colonne) != 2) {
+					printf("Saisie incorrecte (les coordonnées doivent être deux chiffres).\n");
+					ligne = 0;
+					colonne = 0;
+				}
+				else if (ligne < 1 || ligne > 5 || (colonne < 1) || colonne > 5)
 					printf("Mauvaise saisie : sortie du plateau.\n");
+
 				else if (plateau[ligne][colonne].revele == 1)
 					printf("Case déjà révélée. Mauvaise saisie.\n");
-					
+				viderBuffer();
+
 			} while (ligne < 1 || ligne > 5 || (colonne < 1) || colonne > 5 || plateau[ligne][colonne].revele == 1);
 
 			printf("%s se téléporte sur la case %d %d !\n", j->nom, ligne, colonne);
@@ -532,7 +541,7 @@ void reinitialiser(Case plateau[TAILLE][TAILLE], Joueur *j) {
 void sauvegarder(Joueur* joueurs_partie, int nb_joueurs, char* nom_gagnant) {
 	/*Fonction qui sauvegarde dans un fichier texte le nombre de victoires et de parties jouées de chaque joueurs. Elle stocke toutes les données des parties précédentes dans un tableau temporaire puis vérifie si le gagnant est un nouveau joueur ou non et lui ajoute un victoire*/
 	/*Faite par Gemini*/
-	
+
 	if (joueurs_partie == NULL) {
 		printf("Tableau des joueurs = NULL (sauvegarder).\n");
 		return;
@@ -554,7 +563,7 @@ void sauvegarder(Joueur* joueurs_partie, int nb_joueurs, char* nom_gagnant) {
 
 	//On stocke toutes les données des parties précédentes dans un tableau temporaire (historique)
 	if (f != NULL) {
-		while (fscanf(f, "%s %d %d", historique[total_historique].nom, &historique[total_historique].parties, &historique[total_historique].victoires) != EOF) {
+		while (total_historique < 200 && fscanf(f, "%s %d %d", historique[total_historique].nom, &historique[total_historique].parties, &historique[total_historique].victoires) != EOF) {
 			total_historique++;
 		}
 		fclose(f);
@@ -591,7 +600,7 @@ void sauvegarder(Joueur* joueurs_partie, int nb_joueurs, char* nom_gagnant) {
 
 	//Réécriture du fichier
 	for (int i = 0; i < total_historique; i++) {
-		fprintf(f, "%s %d %d\n", historique[i].nom, historique[i].parties, historique[i].victoires);
+		fprintf(f, "%49s %d %d\n", historique[i].nom, historique[i].parties, historique[i].victoires);
 	}
 	fclose(f);
 	printf("\nHistorique mis à jour dans 'Game_History.txt'.\n");
