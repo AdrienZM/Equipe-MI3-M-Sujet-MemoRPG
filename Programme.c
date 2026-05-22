@@ -8,7 +8,7 @@ int main() {
 	srand(time(NULL));
 
 	Case plateau[TAILLE][TAILLE];
-	int nb_joueur, i, gagnant;
+	int nb_joueur, i, gagnant, heure, min, sec;
 	char rec = 'N';
 	do {
 		do {
@@ -90,7 +90,9 @@ int main() {
 			}
 
 			//On affiche le temps de la partie
-			int heure = 0, min = 0, sec = duree;
+			heure = 0;
+			min = 0;
+			sec = duree;
 			while (sec > 59) {
 				if (sec > 59) {
 					sec -= 60;
