@@ -10,18 +10,22 @@ Sujet : Développement d’un Memory-RPG en langage C
 
 1. Description du Sujet et de l'Équipe
 
-Le projet Mémo-RPG consiste à concevoir un jeu vidéo interactif l'exploration de labyrinthes, des mécaniques de mémorisation de type "Memory", et des éléments de jeu de rôle (RPG). Conçu pour réunir entre 1 et 4 joueurs en local, le jeu met au défi chaque aventurier de parcourir un donjon carré (5 x 5) afin d’y récupérer une arme ultime, de localiser un coffre au trésor dissimulé et de terrasser les monstres qui se dressent sur son chemin.
+Le projet Mémo-RPG consiste à concevoir un jeu vidéo interactif l'exploration de labyrinthes, des mécaniques de mémorisation de type "Memory", et des éléments de jeu de rôle (RPG). Conçu pour réunir entre 1 et 4 joueurs en local, le jeu met au défi chaque aventurier de parcourir un donjon carré (5 x 5) 
+afin d’y récupérer une arme ultime, de localiser un coffre au trésor dissimulé et de terrasser les monstres qui se dressent sur son chemin.
 Notre équipe est composée d'Adrien et de Gabriel. L’objectif principal de notre démarche a été de répondre au cahier des charges donné par l'établissement en une architecture de code C modulaire, fluide, commentée et robuste face aux erreurs de manipulation de l'utilisateur final.
 
 2. Organisation et Flux de Travail
 
 La réalisation de ce projet s’est articulée autour de plusieurs phases clés, adaptées aux contraintes de calendrier et aux disponibilités de chacun des membres :
 
-    Phase de Cadrage et d'Architecture (Avant les vacances) : Nous avons travaillé ensemble à la définition des structures de données fondamentales notamment le fichier structure.h et les premiers prototypes des fonctions init et affichage. Nous avons finalisé la logique d'initialisation aléatoire du plateau de jeu et mis en place le squelette de l'affichage de base.
+    Phase de Cadrage et d'Architecture (Avant les vacances) : Nous avons travaillé ensemble à la définition des structures de données fondamentales notamment le fichier structure.h et les premiers prototypes des fonctions init et affichage. 
+Nous avons finalisé la logique d'initialisation aléatoire du plateau de jeu et mis en place le squelette de l'affichage de base.
 
-    Phase de Développement Central (Période de vacances) : Gabriel étant retenu à l'extérieur par une compétition, Adrien a pris en charge le codage complet des fonctions métiers et de la boucle événementielle principale (fonction tour et celles qui vont avec). L'objectif était de bâtir un prototype 100% fonctionnel dans le cadre d'une utilisation standard (c'est-à-dire sans provoquer d'erreurs de saisie volontaires).
+    Phase de Développement Central (Période de vacances) : Gabriel étant retenu à l'extérieur par une compétition, Adrien a pris en charge le codage complet des fonctions métiers et de la boucle événementielle principale (fonction tour et celles qui vont avec). 
+L'objectif était de bâtir un prototype 100% fonctionnel dans le cadre d'une utilisation standard (c'est-à-dire sans provoquer d'erreurs de saisie volontaires).
 
-    Phase de Consolidation et de Robustesse (Retour des vacances) : À son retour, Gabriel s’est concentré sur l'expérience utilisateur et l'esthétique du terminal en révisant entièrement l'interface graphique (intégration d'émojis Unicode, gestion des couleurs ANSI et création d'une légende claire). Enfin, nous avons collaboré ensemble sur les détails de finition et la robustesse du programme pour chasser les cas limites et éliminer les risques de plantage.
+    Phase de Consolidation et de Robustesse (Retour des vacances) : À son retour, Gabriel s’est concentré sur l'expérience utilisateur et l'esthétique du terminal en révisant entièrement l'interface graphique (intégration d'émojis Unicode, gestion des couleurs ANSI et création d'une légende claire). 
+Enfin, nous avons collaboré ensemble sur les détails de finition et la robustesse du programme pour chasser les cas limites et éliminer les risques de plantage.
 
 3. Problèmes Rencontrés et Solutions Apportées
 
@@ -31,25 +35,29 @@ Problème 1 : Dysfonctionnement de l'affichage dynamique
 
     Symptôme : L'actualisation visuelle du plateau ne se faisait pas correctement en temps réel. Pour contourner cela au départ, l'équipe avait figé un affichage fixe en plaçant manuellement les positions de départ des joueurs sur la carte.
 
-    Solution : Nous avons réécrit les fonctions init et affichage pour que le plateau n'est plus de valeur représenatnt les joueurs et que la fonction affichage prenne les valeurs de position des joueurs à la place de celles du plateau. La fonction parcourt désormais dynamiquement le tableau de structures Joueur à chaque cycle pour superposer instantanément leur position réelle sur les cases correspondantes du plateau.
+    Solution : Nous avons réécrit les fonctions init et affichage pour que le plateau n'est plus de valeur représenatnt les joueurs et que la fonction affichage prenne les valeurs de position des joueurs à la place de celles du plateau. 
+La fonction parcourt désormais dynamiquement le tableau de structures Joueur à chaque cycle pour superposer instantanément leur position réelle sur les cases correspondantes du plateau.
 
 Problème 2 : Échec de la sauvegarde à long terme
 
     Symptôme : L'historique des résultats ne persistait pas d'une exécution à l'autre dans le fichier Game_History.txt, entraînant des pertes de données ou des risques d'écrasement incorrects.
 
-    Solution : L'IA a conçu une fonction sauvegarder. Elle effectue d'abord une lecture séquentielle de l'historique existant pour le stocker dans un tableau temporaire de structures Statistique, procède aux vérifications d'identité (joueurs existants mis à jour ou nouveaux profils ajoutés), puis réécrit proprement l'intégralité des données. Les cas limites de capacité (limitation stricte à 500 entrées) et de dépassement de chaînes de caractères (sécurisation via %49s) ont été appliqués.
+    Solution : L'IA a conçu une fonction sauvegarder. Elle effectue d'abord une lecture séquentielle de l'historique existant pour le stocker dans un tableau temporaire de structures Statistique, procède aux vérifications d'identité (joueurs existants mis à jour ou nouveaux profils ajoutés), 
+puis réécrit proprement l'intégralité des données. Les cas limites de capacité (limitation stricte à 500 entrées) et de dépassement de chaînes de caractères (sécurisation via %49s) ont été appliqués.
 
 Problème 3 : Comportement anormal de la téléportation (Portail)
 
     Symptôme : Lorsqu'un joueur empruntait un portail, la case d'arrivée choisie restait cachée (non révélée). De ce fait, au tour suivant, l'affichage manquait de cohérence et le joueur avait l'impression de commencer son déplacement "de nulle part".
 
-    Solution : Nous avons modifié la séquence transactionnelle liée à l'événement du portail. Le programme force dorénavant le passage de la variable revele à 1 pour la case cible sélectionnée (plateau[ligne][colonne]) dès la validation des coordonnées, synchronisant instantanément la position réelle du joueur et son rendu visuel à l'écran.
+    Solution : Nous avons modifié la séquence transactionnelle liée à l'événement du portail. Le programme force dorénavant le passage de la variable revele à 1 pour la case cible sélectionnée (plateau[ligne][colonne]) dès la validation des coordonnées, 
+synchronisant instantanément la position réelle du joueur et son rendu visuel à l'écran.
 
 Problème 4 : Phénomène des déplacements "fantômes"
 
     Symptôme : Le joueur pouvait heurter une bordure interdite ou tenter d'aller sur une case déjà révélée. Bien que le déplacement dût être bloqué, l'action était parfois validée "dans le vide" en arrière-plan sans rafraîchir l'interface, perturbant la logique des tours.
 
-    Solution : Nous avons optimisé la structure conditionnelle de la fonction tour() et consolidé les filtres de la fonction peut_jouer(). L'ajout d'un bloc de repli étanche (else) permet d'intercepter toutes les touches invalides ou mouvements impossibles, affichant un message d'avertissement et forçant l'utilisateur à rejouer sans consommer son tour de jeu.
+    Solution : Nous avons optimisé la structure conditionnelle de la fonction tour() et consolidé les filtres de la fonction peut_jouer(). L'ajout d'un bloc de repli étanche (else) permet d'intercepter toutes les touches invalides ou mouvements impossibles, 
+affichant un message d'avertissement et forçant l'utilisateur à rejouer sans consommer son tour de jeu.
 
 4. Résultats et Robustesse du Programme
 
