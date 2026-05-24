@@ -205,6 +205,7 @@ void afficher(Case plateau[TAILLE][TAILLE], Joueur *joueurs, int nb_joueurs) {
 	}
 
 	int id_joueur;
+	/*
 	//Affichage des réponses (pour tester plus facilement, on le garde pour la soutenance)
 	printf("----------Plateau Admin----------\n");
 	for (int i = 0 ; i < TAILLE ; i++) {
@@ -215,7 +216,7 @@ void afficher(Case plateau[TAILLE][TAILLE], Joueur *joueurs, int nb_joueurs) {
 				printf("[%4s]", correspondance_affichage(plateau[i][j].correspond));
 		}
 		printf("\n");
-	}
+	}*/
 
 	//Affichage des joueurs
 	for (int i = 0 ; i < nb_joueurs ; i++) {
